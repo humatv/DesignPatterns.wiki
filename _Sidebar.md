@@ -18,7 +18,7 @@
 **Behavioral**
 
 *  [Strategy](https://github.com/humatv/DesignPatterns/wiki/Strategy)
-
+*  [Mediator](https://github.com/humatv/DesignPatterns/wiki/Mediator)
 
 
 
