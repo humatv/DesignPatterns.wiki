@@ -1,28 +1,28 @@
  **Is necessary**     
-* [SOLID](https://github.com/amirb938/DesignPattern/wiki/SOLID)
+* [SOLID](https://github.com/humatv/DesignPatterns/wiki/SOLID)
 
  **Design Pattern**
-* [Introduction](https://github.com/amirb938/DesignPattern/wiki/Design-Pattern)
+* [Introduction](https://github.com/humatv/DesignPatterns/wiki/Design-Pattern)
 
 
 
 **Creational**
-*  [Builder](https://github.com/amirb938/DesignPattern/wiki/Builder)
+*  [Builder](https://github.com/humatv/DesignPatterns/wiki/Builder)
 
 **Structural**
 
-*  [Proxy](https://github.com/amirb938/DesignPattern/wiki/Proxy)
+*  [Proxy](https://github.com/humatv/DesignPatterns/wiki/Proxy)
 
 
  
 **Behavioral**
 
-*  [Strategy](https://github.com/amirb938/DesignPattern/wiki/Strategy)
+*  [Strategy](https://github.com/humatv/DesignPatterns/wiki/Strategy)
 
 
 
 
 **Template**
 
-*  [Template01](https://github.com/amirb938/DesignPattern/wiki/template)
+*  [Template01](https://github.com/humatv/DesignPatterns/wiki/template)
 
