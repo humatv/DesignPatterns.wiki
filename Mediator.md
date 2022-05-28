@@ -8,20 +8,30 @@
 <br>
 <div align="center">
 
-![this is an image](https://github.com/amirb938/DesignPattern/blob/master/designPattern.jpg)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/1.png)
+
 </div>
 
 ### مسئله
 فرض کنید که برای ساخت و ویرایش پروفایل کاربران، یک دیالوگ داریم.. که شامل کنترل های مختلف فرم مانند تکست اینپوت ، چک باکس ، دکمه ها و غیره است.
+<div align="center">
 
-<image>
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/2.png)
+
+</div>
 با تکامل برنامه، رابطه المان های رابط کاربری پیچیده تر می‌شود
 با تکامل برنامه، رابطه المان های رابط کاربری پیچیده تر می‌شود
 
 
 برخی از عناصر فرم ممکن است با بقیه تعامل داشته باشند. مثلا ممکنه با انتخاب یک چک باکس (مثلا "شاغل هستم")، یه تکست اینپوت جدید ظاهر بشه و داده جدیدی (عنوان شغل) رو بگیره.
-<image>
- روابط بین عناصر رشد می‌کند، پس تغییرات در برخی از عناصر ممکن است بر عناصر دیگر تأثیر بگذارد.
+
+<div align="center">
+
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/3.png)
+
+</div>
+
+روابط بین عناصر رشد می‌کند، پس تغییرات در برخی از عناصر ممکن است بر عناصر دیگر تأثیر بگذارد.
 روابط بین عناصر رشد می‌کند، پس تغییرات در برخی از عناصر ممکن است بر عناصر دیگر تأثیر بگذارد.
 
 
@@ -33,7 +43,13 @@
 الگوی Mediator پیشنهاد می کند که شما تمام ارتباطات مستقیم را بین کلاس هایی که می خواهید مستقل از یکدیگر ایجاد کنید ، از بین ببرید... در عوض، این اجزا باید به طور غیر مستقیم و با فراخوانی یک شیء میانجی که تماس ها را به اجزای مناسب هدایت می کند، همکاری کنند. در نتیجه ، اجزاء به جای اینکه به ده ها تن از همکاران خود متکی باشند ، فقط به یک طبقه میانجی، وابستگی دارند.
 
 در مثالی که زدیم خود دیالوگ ما می‌تواند به عنوان شئ میانجی عمل کند. این دیالوگ از تمام عناصر خود آگاه است، پس حتی نیازی نداریم وابستگی های جدیدی رو در این کلاس به وجود بیاریم.
-<image>
+
+<div align="center">
+
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/4.png)
+
+</div>
+
 مهمترین تغییر در عناصر اتفاق می افتد. بیایید دکمه ارسال را در نظر بگیریم. قبلاً ، هر بار که یک کاربر روی این دکمه کلیک می کرد، باید تمام مقادیر فرم اعتبار سنجی میشد. اما اکنون تنها وظیفه آن اطلاع رسانی به دیالوگ در مورد کلیک است. پس از دریافت این اعلان ، خود دیالوگ اعتبارسنجی ها را انجام می دهد یا کار را به عناصر دیگری منتقل می کند. بنابراین دکمه ارسال، به جای اینکه به تمام عناصر فرم گره خورده باشد، تنها به کلاس دیالوگ وابسته است.
 
 حتی می توانید از این هم فراتر رفته و با استخراج اینترفیس های مشترک برای تمام دیالوگ ها، وابستگی ها را بیشتر هم کاهش دهید. این اینترفیس یک متد ‌اعلان را اعمال کند، که همه عناصر فرم می توانند از آن برای اطلاع رسانی به دیالوگ در مورد رویدادها استفاده کنند. بنابراین دکمه ارسال ما باید بتواند با هر دیالوگی که از اینترفیس تبعیت می‌کند، کار کند.
@@ -41,13 +57,25 @@
 به این ترتیب، الگوی Mediator به شما امکان می دهد یک شبکه پیچیده از روابط بین اشیاء مختلف را در داخل یک شیء میانجی واحد قرار دهید. هرچه وابستگی های یک کلاس کمتر باشد.. تغییر، گسترش یا استفاده مجدد از آن آسان تر می شود.
 
 ### در دنیای واقعی
-<image>
+
+<div align="center">
+
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/5.png)
+
+</div>
+
+
 خلبانان هواپیمایی که به منطقه کنترل فرودگاه نزدیک یا از آن خارج می شوند ، مستقیماً با یکدیگر ارتباط برقرار نمی کنند. در عوض، آنها با یک کنترل کننده ترافیک هوایی صحبت می کنند ، که در برج مراقبت در جایی در نزدیکی خط هوایی نشسته است. بدون کنترل کننده ترافیک هوایی، خلبانان باید از وجود هر هواپیمایی در مجاورت فرودگاه آگاه باشند و در مورد اولویت های فرود با کمیته ای از ده ها خلبان دیگر بحث کنند. که انجام این کار، احتمالاً آمار سقوط هواپیما ها را به شدت افزایش می دهد.
 
 برج مراقبت نیازی به کنترل کل پروسه پرواز ندارد; و دلیل وجودش اعمال محدودیت در حیطه ترمینال است.
 
 ### ساختار
-<image>
+<div align="center">
+
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/6.png)
+
+</div>
+
 ۱) کامپوننت ها کلاس های مختلفی هستند که بیزنس لاجیک ([business logic](https://en.wikipedia.org/wiki/Business_logic)) دارند. هر کامپوننت رفرنسی به یک میانجی دارد که از طریق اینترفیس میانجی اعمال شده است. این کامپوننت هیچ اطلاعی از کلاس اصلی میانجی ندارد... پس می توانید با پیوند دادن آن به یک میانجی متفاوت، از آن در برنامه های دیگر استفاده کنید.
 
 ۲) اینترفیس میانجی روشهای ارتباط بین اجزا را که معمولاً فقط شامل یک متد اطلاع رسانی واحد است، اعلام می کند. و اجزاء می‌توانند داده ای را به عنوان آرگومان این متد (حتی خود اشیاء را) ارسال کنند ، اما به گونه ای که هیچگونه وابستگی بین یک کلاس دریافت کننده و کلاس فرستنده رخ ندهد.
@@ -59,7 +87,6 @@
 پس یک کامپوننت در نادانی مطلق به سر می‌برد.. فرستنده نمی داند چه کسی به درخواست خورسیدگی می‌کند و گیرنده نمی‌داند که چه کسی در وهله اول درخواست را ارسال کرده است.
 
 
-
 ## کاربردها
 
 ۱) مواقعی که تغییر برخی از کلاس ها دشوار است. (زیرا آنها به شدت با کلاس های دیگر گره خورده‌اند)
@@ -69,11 +96,11 @@
 ۳) زمانی که تنها برای استفاده مجدد از برخی رفتارها، ساب-کلاس های زیادی می‌سازید.
 
 ## مزایا و معایب
-قاعده تک مسئولیتی (Single Responsibility Principle) رعایت می‌شود (می توانید ارتباطات بین اجزای مختلف را در یک مکان واحد استخراج کرده و درک و نگهداری آن را آسان تر کنید) ?
-قاعده باز و بسته (Open/Closed Principle) رعایت می‌شود. (می ‌توانید میانجی های جدید را بدون نیاز به تغییر در کامپوننت ها معرفی کرد) ?
-می ‌توانید در هم تنیدگی کامپوننت های مختلف یک برنامه را کاهش دهید. ?
-می توانید به راحتی از کامپوننت های جداگانه، مجددا استفاده کنید. ?
-با گذشت زمان، یک کلاس میانجی می تواند به یک God Object تبدیل شود. ?
+* قاعده تک مسئولیتی (Single Responsibility Principle) رعایت می‌شود (می توانید ارتباطات بین اجزای مختلف را در یک مکان واحد استخراج کرده و درک و نگهداری آن را آسان تر کنید)
+* قاعده باز و بسته (Open/Closed Principle) رعایت می‌شود. (می ‌توانید میانجی های جدید را بدون نیاز به تغییر در کامپوننت ها معرفی کرد)
+* می ‌توانید در هم تنیدگی کامپوننت های مختلف یک برنامه را کاهش دهید.
+* می توانید به راحتی از کامپوننت های جداگانه، مجددا استفاده کنید.
+* با گذشت زمان، یک کلاس میانجی می تواند به یک God Object تبدیل شود.
 
 ## رابطه الگوی Mediator با سایر الگوها
 الگوی Mediator یک سری شباهت ها با الگوهای Chain of Responsibility, Command و Observer دارد.. در واقع این الگوها روشهای مختلف اتصال، بین فرستنده ها و گیرنده های درخواست را آدرس دهی می‌کنند.
@@ -770,3 +797,243 @@ public class Demo {
 ![OutputDemo](OutputDemo.png)
 
 </div>
+
+## مثال 2
+
+<div dir="ltr">
+#### main.py: Conceptual example
+
+```python
+from __future__ import annotations
+from abc import ABC
+
+
+class Mediator(ABC):
+    """
+    The Mediator interface declares a method used by components to notify the
+    mediator about various events. The Mediator may react to these events and
+    pass the execution to other components.
+    """
+
+    def notify(self, sender: object, event: str) -> None:
+        pass
+
+
+class ConcreteMediator(Mediator):
+    def __init__(self, component1: Component1, component2: Component2) -> None:
+        self._component1 = component1
+        self._component1.mediator = self
+        self._component2 = component2
+        self._component2.mediator = self
+
+    def notify(self, sender: object, event: str) -> None:
+        if event == "A":
+            print("Mediator reacts on A and triggers following operations:")
+            self._component2.do_c()
+        elif event == "D":
+            print("Mediator reacts on D and triggers following operations:")
+            self._component1.do_b()
+            self._component2.do_c()
+
+
+class BaseComponent:
+    """
+    The Base Component provides the basic functionality of storing a mediator's
+    instance inside component objects.
+    """
+
+    def __init__(self, mediator: Mediator = None) -> None:
+        self._mediator = mediator
+
+    @property
+    def mediator(self) -> Mediator:
+        return self._mediator
+
+    @mediator.setter
+    def mediator(self, mediator: Mediator) -> None:
+        self._mediator = mediator
+
+
+"""
+Concrete Components implement various functionality. They don't depend on other
+components. They also don't depend on any concrete mediator classes.
+"""
+
+
+class Component1(BaseComponent):
+    def do_a(self) -> None:
+        print("Component 1 does A.")
+        self.mediator.notify(self, "A")
+
+    def do_b(self) -> None:
+        print("Component 1 does B.")
+        self.mediator.notify(self, "B")
+
+
+class Component2(BaseComponent):
+    def do_c(self) -> None:
+        print("Component 2 does C.")
+        self.mediator.notify(self, "C")
+
+    def do_d(self) -> None:
+        print("Component 2 does D.")
+        self.mediator.notify(self, "D")
+
+
+if __name__ == "__main__":
+    # The client code.
+    c1 = Component1()
+    c2 = Component2()
+    mediator = ConcreteMediator(c1, c2)
+
+    print("Client triggers operation A.")
+    c1.do_a()
+
+    print("\n", end="")
+
+    print("Client triggers operation D.")
+    c2.do_d()
+```
+
+
+#### Output.txt: Execution result
+
+```
+Client triggers operation A.
+Component 1 does A.
+Mediator reacts on A and triggers following operations:
+Component 2 does C.
+
+
+Client triggers operation D.
+Component 2 does D.
+Mediator reacts on D and triggers following operations:
+Component 1 does B.
+Component 2 does C.
+```
+</div>
+
+## مثال ۳
+
+<div dir="ltr">
+#### index.ts: Conceptual example
+
+```typescript
+/**
+ * The Mediator interface declares a method used by components to notify the
+ * mediator about various events. The Mediator may react to these events and
+ * pass the execution to other components.
+ */
+interface Mediator {
+    notify(sender: object, event: string): void;
+}
+
+/**
+ * Concrete Mediators implement cooperative behavior by coordinating several
+ * components.
+ */
+class ConcreteMediator implements Mediator {
+    private component1: Component1;
+
+    private component2: Component2;
+
+    constructor(c1: Component1, c2: Component2) {
+        this.component1 = c1;
+        this.component1.setMediator(this);
+        this.component2 = c2;
+        this.component2.setMediator(this);
+    }
+
+    public notify(sender: object, event: string): void {
+        if (event === 'A') {
+            console.log('Mediator reacts on A and triggers following operations:');
+            this.component2.doC();
+        }
+
+        if (event === 'D') {
+            console.log('Mediator reacts on D and triggers following operations:');
+            this.component1.doB();
+            this.component2.doC();
+        }
+    }
+}
+
+/**
+ * The Base Component provides the basic functionality of storing a mediator's
+ * instance inside component objects.
+ */
+class BaseComponent {
+    protected mediator: Mediator;
+
+    constructor(mediator: Mediator = null) {
+        this.mediator = mediator;
+    }
+
+    public setMediator(mediator: Mediator): void {
+        this.mediator = mediator;
+    }
+}
+
+/**
+ * Concrete Components implement various functionality. They don't depend on
+ * other components. They also don't depend on any concrete mediator classes.
+ */
+class Component1 extends BaseComponent {
+    public doA(): void {
+        console.log('Component 1 does A.');
+        this.mediator.notify(this, 'A');
+    }
+
+    public doB(): void {
+        console.log('Component 1 does B.');
+        this.mediator.notify(this, 'B');
+    }
+}
+
+class Component2 extends BaseComponent {
+    public doC(): void {
+        console.log('Component 2 does C.');
+        this.mediator.notify(this, 'C');
+    }
+
+    public doD(): void {
+        console.log('Component 2 does D.');
+        this.mediator.notify(this, 'D');
+    }
+}
+
+/**
+ * The client code.
+ */
+const c1 = new Component1();
+const c2 = new Component2();
+const mediator = new ConcreteMediator(c1, c2);
+
+console.log('Client triggers operation A.');
+c1.doA();
+
+console.log('');
+console.log('Client triggers operation D.');
+c2.doD();
+```
+
+
+#### Output.txt: Execution result
+
+```
+Client triggers operation A.
+Component 1 does A.
+Mediator reacts on A and triggers following operations:
+Component 2 does C.
+
+Client triggers operation D.
+Component 2 does D.
+Mediator reacts on D and triggers following operations:
+Component 1 does B.
+Component 2 does C.
+```
+
+</div>
+
+## منبع
+https://virgool.io/@ali.bayat/%D8%A7%D9%84%DA%AF%D9%88%DB%8C-%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-mediator-co4gf3n9s3hw
