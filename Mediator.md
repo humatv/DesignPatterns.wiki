@@ -792,7 +792,7 @@ public class Demo {
 
 #### OutputDemo.png: Execution result
 
-![OutputDemo](OutputDemo.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/7.png)
 
 </div>
 
