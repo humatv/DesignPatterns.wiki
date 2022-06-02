@@ -56,6 +56,8 @@
 
 <div dir="ltr">
 
+```javascript
+
 class Developer {
     constructor(name, type) {
         this.name = name
@@ -89,6 +91,10 @@ const tester2 = EmployeeFactory.create('hesam', 'tester')
 for(const employee of [dev1, dev2, tester1, tester2]) {
     console.log(employee)
 }
+
+```
+
+</div>
 
 </div>
 
