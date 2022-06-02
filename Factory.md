@@ -52,11 +52,43 @@
 
 
 
-## مثال یک
+## مثال
 
 <div dir="ltr">
 
+class Developer {
+    constructor(name, type) {
+        this.name = name
+        this.type = type
+    }
+}
 
+class Tester {
+    constructor(name, type) {
+        this.name = name
+        this.type = type
+    }
+}
+
+class EmployeeFactory {
+    static create(name, type) {
+        switch(type) {
+            case 'developer':
+                return new Developer(name, type)
+            case 'tester':
+                return new Tester(name, type)
+        }
+     }
+}
+
+const dev1 = EmployeeFactory.create('Ali', 'developer')
+const dev2 = EmployeeFactory.create('mostafa', 'developer')
+const tester1 = EmployeeFactory.create('ahmad', 'tester')
+const tester2 = EmployeeFactory.create('hesam', 'tester')
+
+for(const employee of [dev1, dev2, tester1, tester2]) {
+    console.log(employee)
+}
 
 </div>
 
