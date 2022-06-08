@@ -9,6 +9,7 @@
 **Creational**
 *  [Builder](https://github.com/humatv/DesignPatterns/wiki/Builder)
 *  [Factory](https://github.com/humatv/DesignPatterns/wiki/Factory)
+*  [Singleton](https://github.com/humatv/DesignPatterns/wiki/Singleton)
 
 **Structural**
 
