@@ -99,6 +99,164 @@ for(const employee of [dev1, dev2, tester1, tester2]) {
 
 </div>
 
+### مثال دوم
+
+.فرض کنیم یک شرکت ارسال کالا داریم که در حال حاضر فقط به صورت موتوری فعالیت می‌کنه. کد زیر رو در نظر بگیرید
+
+<div dir="ltr">
+
+```javascript
+
+class Delivery {
+  public handle() {
+    const bike = new Bike();
+    bike.setMode('eco');
+    bike.move();
+  }
+}
+
+const init = new Delivery();
+init.handle();
+
+```
+
+</div>
+
+توی متد handle ما از کلاس Bike یک نمونه می‌سازیم و بعد کارهای آماده‌سازی ارسال رو انجام می‌دیم. تا اینجا همه چیز خیلی خوب و بدون مشکل پیش میره.
+
+مدتی بعد که شرکت رشد کرد، می‌خوایم یک روش ارسال دیگه اضافه کنیم. این‌بار با اتومبیل. خب برای این‌کار باید متد handle رو مقداری دستکاری کنیم:
+
+<div dir="ltr">
+
+```javascript
+class Delivery {
+  public handle(mode) {
+    if (mode === 'bike') {
+      const bike = new Bike();
+      bike.setMode('eco');
+      bike.move();
+    } else if (mode === 'car') {
+      const car = new Car();
+      car.setColor('green');
+      car.move();
+    }
+  }
+}
+
+const init = new Delivery();
+init.handle();
+```
+
+</div>
+
+مدتی بعد که شرکت رشد کرد، می‌خوایم یک روش ارسال دیگه اضافه کنیم. این‌بار با اتومبیل. خب برای این‌کار باید متد handle رو مقداری دستکاری کنیم:
+
+<div dir="ltr">
+
+```javascript
+class Delivery {
+  public handle(mode) {
+    if (mode === 'bike') {
+      const bike = new Bike();
+      bike.setMode('eco');
+      bike.move();
+    } else if (mode === 'car') {
+      const car = new Car();
+      car.setColor('green');
+      car.move();
+    }
+  }
+}
+
+const init = new Delivery();
+init.handle();
+```
+
+</div>
+
+مرحله بعد :
+
+<div dir="ltr">
+
+```javascript
+class Delivery {
+  public handle(mode) {
+    if (mode === 'bike') {
+      const bike = new Bike();
+      bike.setMode('eco');
+      bike.move();
+    } else if (mode === 'car') {
+      const car = new Car();
+      car.setColor('green');
+      car.move();
+    }
+  }
+}
+
+const init = new Delivery();
+init.handle();
+```
+
+</div>
+
+همونطور که می‌بینیم متد handle مقداری شلوغ شد. همچنین داره کارهایی رو انجام میده که خارج از وظیفه اون هست؛ مثل ساختن و شخصی‌سازی وسیله نقلیه (اصل اول SOLID ؟!)
+
+خب اگه چند روش ارسال دیگه بخوایم اضافه کنیم چطور؟ مثلاً قطار و هواپیما. می‌تونید تصور کنید که چقدر متد handle شلوغ و کد غیر قابل توسعه میشه؟ (اصل دوم SOLID ؟!) برای حل این مشکل، الگوی Factory Method به کار ما میاد 👌
+
+<div dir="ltr">
+
+```javascript
+class Delivery {
+  public makeVehicle(mode) {
+    if (mode === 'bike') {
+      const bike = new Bike();
+      bike.setMode('eco');
+      
+      return bike;
+    } else if (mode === 'car') {
+      const car = new Car();
+      car.setColor('green');
+
+      return car;
+    }
+  }
+  
+  public handle(mode) {
+    const vehicle = this.makeVehicle(mode);
+    vehicle.move();
+  }
+}
+
+const init = new Delivery();
+init.handle('bike');
+```
+
+</div>
+
+<div dir="ltr">
+
+```javascript
+class Delivery {
+  public handle(mode) {
+    if (mode === 'bike') {
+      const bike = new Bike();
+      bike.setMode('eco');
+      bike.move();
+    } else if (mode === 'car') {
+      const car = new Car();
+      car.setColor('green');
+      car.move();
+    }
+  }
+}
+
+const init = new Delivery();
+init.handle();
+```
+
+</div>
+
+
 </div>
 
 ## منبع
