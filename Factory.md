@@ -13,7 +13,7 @@
 بنابراین اگر مثلا بخواهیم به Constructor مربوط به کلاس User پارامتری جدید اضافه کنیم، باید کلاس User را تغییر دهیم. این کار باعث می‌شود که در تمام پروژه، هر جایی که از آن کلاس شی ای ساخته شده است پارامتر جدید را مقداردهی و اضافه کنیم که کاری بسیار دشوار و زمان بر خواهد بود. اما با استفاده از الگوی طراحی Factory برای ساخت اشیا کارخانه ای خواهیم ساخت که وظیفه ساخت اشیا از کلاس‌های مختلف را بر عهده دارد. با این کار دیگر نیازی به ساخت شی‌ها با استفاده از کیورد new به صورت جداگانه نخواهیم داشت و کافی است برای ساخت اشیا از کارخانه ساخت آن کلاس استفاده کنیم.
 
 مثلا برای ساخت شی‌ها و نمونه هایی از کلاس User از Userfactory استفاده می‌کنیم. با این کار اگر نیاز به اعمال تغییراتی در کلاس مورد نظر خود داشته باشیم، کافی است تغییرات در کارخانه یا Factory مربوط به آن کلاس اعمال کنیم. پس از این عمل، تغییرات اعمال شده توسط کارخانه بر تمام کلاس‌های ساخته شده در آن، لحاظ می‌شوند.
-
+از این الگو زمانی استفاده می‌کنیم که آبجکت‌های متنوعی وجود داره و تا قبل از اجرای برنامه نمی‌دونیم چه نوع آبجکتی و به چه صورتی قراره استفاده بشه. (Bike یا Car؟) همچنین می‌خوایم راهی وجود داشته باشه که بتونیم بی‌نهایت نوع آبجکت داشته باشیم که هر کدوم نحوه ساخت متفاوتی دارن.
 
 
 
@@ -256,6 +256,228 @@ init.handle();
 
 </div>
 
+<div dir="ltr">
+
+```javascript
+class Delivery {
+  public makeVehicle(mode) {
+    if (mode === 'bike') {
+      const bike = new Bike();
+      bike.setMode('eco');
+      
+      return bike;
+    } else if (mode === 'car') {
+      const car = new Car();
+      car.setColor('green');
+
+      return car;
+    }
+  }
+  
+  public handle(mode) {
+    const vehicle = this.makeVehicle(mode);
+    vehicle.move();
+  }
+}
+
+const init = new Delivery();
+init.handle('bike');
+```
+
+</div>
+
+<div dir="ltr">
+
+```javascript
+abstract class Delivery {
+  public abstract makeVehicle();
+
+  public handle() {
+    const vehicle = this.makeVehicle();
+    vehicle.move();
+  }
+}
+```
+
+</div>
+
+<div dir="ltr">
+
+```javascript
+class BikeDelivery extends Delivery {
+  public makeVehicle() {
+    const bike = new Bike();
+    bike.setMode('eco');
+
+    return bike;
+  }
+}
+
+class CarDelivery extends Delivery {
+  public makeVehicle() {
+    const car = new Car();
+    car.setColor('green');
+
+    return car;
+  }
+}
+```
+
+</div>
+
+<div dir="ltr">
+
+```javascript
+interface Vehicle {
+  setMode(mode);
+  move();
+}
+
+class Bike implements Vehicle {
+  setMode(mode) { /* */}
+
+  move() { /* */ };
+}
+
+class Car implements Vehicle {
+  setMode(mode) { /* */ }
+
+  move() { /* */ }
+
+  setColor(color) { /* */ }
+}
+```
+
+</div>
+
+<div dir="ltr">
+
+```javascript
+abstract class Delivery {
+  public abstract makeVehicle(): Vehicle;
+
+  public handle() {
+    const vehicle = this.makeVehicle();
+    vehicle.move();
+  }
+}
+```
+
+</div>
+
+
+### مثالی از PHP 
+
+<div dir="ltr">
+
+```php
+// Product Interface
+interface Header
+{
+    public function render($content): void;
+}
+```
+// Factory
+// --------
+// Creator
+abstract class Page
+{
+    abstract public function createHeader(): Header;
+
+    public function show($content): void
+    {
+        $network = $this->createHeader();
+        $network->render($content);
+    }
+}
+
+// Concrete Creator for Web
+class WebPage extends Page
+{
+    public function createHeader(): Header
+    {
+        return new WebHeader();
+    }
+}
+
+// Concrete Creator for Android
+class AndroidPage extends Page
+{
+    public function createHeader(): Header
+    {
+        return new AndroidHeader();
+    }
+}
+
+// Concrete Creator for IOS
+class IOSPage extends Page
+{
+    public function createHeader(): Header
+    {
+        return new IOSHeader();
+    }
+}
+```
+
+</div>
+
+<div dir="ltr">
+
+```php
+// Concrete Product for Web
+class WebHeader implements Header
+{
+    public function render($content): void
+    {
+        echo "Render Web Header Content: $content <br>";
+    }
+}
+
+// Concrete Product for Android
+class AndroidHeader implements Header
+{
+    public function render($content): void
+    {
+        echo "Render Android Header Content: $content <br>";
+    }
+}
+
+// Concrete Product for IOS
+class IOSHeader implements Header
+{
+    public function render($content): void
+    {
+        echo "Render IOS Header Content: $content <br>";
+    }
+}
+```
+
+</div>
+
+
+<div dir="ltr">
+
+```php
+// Product Interface
+function showPage(Page $creator)
+{
+    $creator->show("Hello world!");
+    $creator->show("Hello Quera!");
+}
+
+echo "Testing Concrete Creator for Web: <br>";
+showPage(new WebPage());
+echo "<br><br>";
+
+echo "Testing Concrete Creator for Android: <br>";
+showPage(new AndroidPage());
+echo "<br><br>";
+
+echo "Testing Concrete Creator for IOS: <br>";
+showPage(new IOSPage());
+```
+
+</div>
 
 </div>
 
