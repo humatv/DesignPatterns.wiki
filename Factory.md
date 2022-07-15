@@ -104,7 +104,7 @@ for(const employee of [dev1, dev2, tester1, tester2]) {
 
 ### مثال دوم
 
-.فرض کنیم یک شرکت ارسال کالا داریم که در حال حاضر فقط به صورت موتوری فعالیت می‌کنه. کد زیر رو در نظر بگیرید
+فرض کنیم یک شرکت ارسال کالا داریم که در حال حاضر فقط به صورت موتوری فعالیت می‌کنه. کد زیر رو در نظر بگیرید.
 
 <div dir="ltr">
 
@@ -127,25 +127,6 @@ init.handle();
 
 توی متد handle ما از کلاس Bike یک نمونه می‌سازیم و بعد کارهای آماده‌سازی ارسال رو انجام می‌دیم. تا اینجا همه چیز خیلی خوب و بدون مشکل پیش میره.
 
-مدتی بعد که شرکت رشد کرد، می‌خوایم یک روش ارسال دیگه اضافه کنیم. این‌بار با اتومبیل. خب برای این‌کار باید متد handle رو مقداری دستکاری کنیم:
-
-<div dir="ltr">
-
-```javascript
-class Delivery {
-  public handle(mode) {
-    if (mode === 'bike') {
-      const bike = new Bike();
-      bike.setMode('eco');
-      bike.move();
-    } else if (mode === 'car') {
-      const car = new Car();
-      car.setColor('green');
-      car.move();
-    }
-  }
-}
-
 const init = new Delivery();
 init.handle();
 ```
@@ -172,35 +153,11 @@ class Delivery {
 }
 
 const init = new Delivery();
-init.handle();
+init.handle('car');
 ```
 
 </div>
 
-مرحله بعد :
-
-<div dir="ltr">
-
-```javascript
-class Delivery {
-  public handle(mode) {
-    if (mode === 'bike') {
-      const bike = new Bike();
-      bike.setMode('eco');
-      bike.move();
-    } else if (mode === 'car') {
-      const car = new Car();
-      car.setColor('green');
-      car.move();
-    }
-  }
-}
-
-const init = new Delivery();
-init.handle();
-```
-
-</div>
 
 همونطور که می‌بینیم متد handle مقداری شلوغ شد. همچنین داره کارهایی رو انجام میده که خارج از وظیفه اون هست؛ مثل ساختن و شخصی‌سازی وسیله نقلیه (اصل اول SOLID ؟!)
 
@@ -236,58 +193,11 @@ init.handle('bike');
 
 </div>
 
-<div dir="ltr">
+اینجا یک متد ساختیم به اسم makeVehicle که مخصوص ساختن آبجکت‌ها هست. این همون متد Factory هست. توی نگاه اول شاید بگیم که کار بیهوده‌ای انجام دادیم: یه متد ساختیم و فقط کدها رو جابجا کردیم. به هر حال یک متد دیگه مسئول ساختن آبجکت‌ها شد و این الگو یعنی همین.
 
-```javascript
-class Delivery {
-  public handle(mode) {
-    if (mode === 'bike') {
-      const bike = new Bike();
-      bike.setMode('eco');
-      bike.move();
-    } else if (mode === 'car') {
-      const car = new Car();
-      car.setColor('green');
-      car.move();
-    }
-  }
-}
+اما این پایان کار نیست. بجای اینکه آبجکت‌ها رو به صورت مستقیم توی متد makeVehicle بسازیم، می‌تونیم برای هر نوع آبجکت، یک زیرکلاس اختصاصی از کلاس Delivery بسازیم تا با رونوشت (Override) کردن متد فکتوری، کار ساختن آبجکت واگذار بشه به زیر کلاس‌ها.
 
-const init = new Delivery();
-init.handle();
-```
-
-</div>
-
-<div dir="ltr">
-
-```javascript
-class Delivery {
-  public makeVehicle(mode) {
-    if (mode === 'bike') {
-      const bike = new Bike();
-      bike.setMode('eco');
-      
-      return bike;
-    } else if (mode === 'car') {
-      const car = new Car();
-      car.setColor('green');
-
-      return car;
-    }
-  }
-  
-  public handle(mode) {
-    const vehicle = this.makeVehicle(mode);
-    vehicle.move();
-  }
-}
-
-const init = new Delivery();
-init.handle('bike');
-```
-
-</div>
+ابتدا کلاس اصلی یعنی Delivery رو آماده انجام این کار کنیم:
 
 <div dir="ltr">
 
@@ -303,6 +213,8 @@ abstract class Delivery {
 ```
 
 </div>
+
+متد فکتوری یعنی makeVehicle رو از نوع [Abstract](https://ditty.ir/posts/oop-abstraction/JQjA5) کردیم تا زیرکلاس‌ها مجبور باشن اون رو پیاده‌سازی کنن. حالا برای هر نوع آبجکت (روش ارسال)، یک زیر کلاس می‌سازیم:
 
 <div dir="ltr">
 
@@ -327,6 +239,32 @@ class CarDelivery extends Delivery {
 ```
 
 </div>
+
+همونطور که می‌بینیم، کار ساختن آبجکت‌ها رو واگذار کردیم به زیر کلاس‌ها و اینطوری می‌تونیم بی‌نهایت روش ارسال داشته باشیم بدون اینکه کدهامون رو دستکاری کنیم.
+
+حالا با توجه به روش ارسال مدنظرمون، یکی از این زیرکلاس‌ها رو پیاده‌سازی و استفاده می‌کنیم:
+
+
+<div dir="ltr">
+
+```javascript
+const byCar = new CarDelivery();
+byCar.handle();
+
+// ...
+
+const byBike = new BikeDelivery();
+byBike.handle();
+```
+
+</div>
+
+خب این بود الگوی فکتوری متد. متد makeVehicle مسئول ساختن آبجکت‌ها شد و متد handle بدون اطلاع از اینکه آبجکت‌ها به چه صورت ساخته میشن، کار خودش رو انجام میده.
+
+اما این کد هنوز ۱۰۰٪ قابل اعتماد نیست! چرا؟ کلاس‌های Bike و Car از هیچ اینترفیسی تبعیت نمی‌کنن. متد handle رو در نظر بگیرید.
+
+از کجا می‌دونیم آبجکتِ ساخته‌شده متدی به اسم move داره؟ مطمئن نیستیم مگر اینکه که یک [اینترفیس] وجود داشته باشه. خب ابتدا باید برای کلاس‌های Car و Bike یک اینترفیس بسازیم:
+
 
 <div dir="ltr">
 
@@ -353,6 +291,9 @@ class Car implements Vehicle {
 
 </div>
 
+چون متد فکتوری قراره آبجکت‌هامون (Bike یا Car) رو بسازه و تحویل بده، نوع خروجی اون رو برابر با این اینترفیس قرار می‌دیم (خط ۲):
+
+
 <div dir="ltr">
 
 ```javascript
@@ -368,123 +309,10 @@ abstract class Delivery {
 
 </div>
 
-
-### مثالی از PHP 
-
- می‌خواهیم قابلیتی را فراهم کنیم تا در پلتفرم‌های مختلف یک صفحه را به شیوه‌های مختلفی به کاربر نمایش دهیم. این قابلیت قرار است هدر هر صفحه را مخصوص هر پلتفرم ایجاد و برگرداند. برای پیاده‌سازی این قابلیت با الگوی Factory باید به‌صورت زیر عمل کنیم:
-
-<div dir="ltr">
-
-```php
-// Product Interface
-interface Header
-{
-    public function render($content): void;
-}
-```
-// Factory
-// --------
-// Creator
-abstract class Page
-{
-    abstract public function createHeader(): Header;
-
-    public function show($content): void
-    {
-        $network = $this->createHeader();
-        $network->render($content);
-    }
-}
-
-// Concrete Creator for Web
-class WebPage extends Page
-{
-    public function createHeader(): Header
-    {
-        return new WebHeader();
-    }
-}
-
-// Concrete Creator for Android
-class AndroidPage extends Page
-{
-    public function createHeader(): Header
-    {
-        return new AndroidHeader();
-    }
-}
-
-// Concrete Creator for IOS
-class IOSPage extends Page
-{
-    public function createHeader(): Header
-    {
-        return new IOSHeader();
-    }
-}
-```
-
-</div>
-
-<div dir="ltr">
-
-```php
-// Concrete Product for Web
-class WebHeader implements Header
-{
-    public function render($content): void
-    {
-        echo "Render Web Header Content: $content <br>";
-    }
-}
-
-// Concrete Product for Android
-class AndroidHeader implements Header
-{
-    public function render($content): void
-    {
-        echo "Render Android Header Content: $content <br>";
-    }
-}
-
-// Concrete Product for IOS
-class IOSHeader implements Header
-{
-    public function render($content): void
-    {
-        echo "Render IOS Header Content: $content <br>";
-    }
-}
-```
-
-</div>
-
-
-<div dir="ltr">
-
-```php
-// Product Interface
-function showPage(Page $creator)
-{
-    $creator->show("Hello world!");
-    $creator->show("Hello Quera!");
-}
-
-echo "Testing Concrete Creator for Web: <br>";
-showPage(new WebPage());
-echo "<br><br>";
-
-echo "Testing Concrete Creator for Android: <br>";
-showPage(new AndroidPage());
-echo "<br><br>";
-
-echo "Testing Concrete Creator for IOS: <br>";
-showPage(new IOSPage());
-```
-
-</div>
+خب اینجا دیگه کد ما تکمیل و قابل استفاده شد .ا جدا کردن قسمت‌های کد (به قول معروف Decoupling) تونستیم کدهایی تمیزتر، خواناتر و با قابلیت توسعه و نگهداری بالاتر بسازیم.تونستیم کاری کنیم که بتونیم بی‌نهایت نوع بسازیم بدون اینکه کدهامون رو دستکاری کنیم (اصل Open Closed) با انتقال دادن مسئولیت ساختن آبجکت‌ها به متد فکتوری، کاری کردیم که متد handle فقط مسئول انجام یک وظیفه باشه (اصل Single Responsibility) تا قبل از پیاده‌سازی این الگو، کلاس Delivery وابسته به کلاس Bike یا Car بود. اما بعد از اعمال این الگو، این وابستگی از بین رفت (اصل Dependency Inversion)
 
 </div>
 
 ## منبع
 https://7learn.com/blog/factory-design-patterns
+https://ditty.ir/posts/factory-method-design-pattern/XldZX
