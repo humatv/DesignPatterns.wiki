@@ -309,5 +309,5 @@ abstract class Delivery {
 </div>
 
 ## منبع
-https://7learn.com/blog/factory-design-patterns
+https://7learn.com/blog/factory-design-patterns  -   
 https://ditty.ir/posts/factory-method-design-pattern/XldZX
