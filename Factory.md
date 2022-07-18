@@ -306,9 +306,132 @@ abstract class Delivery {
 
 خب اینجا دیگه کد ما تکمیل و قابل استفاده شد با جدا کردن قسمت‌های کد (به قول معروف Decoupling) تونستیم کدهایی تمیزتر، خواناتر و با قابلیت توسعه و نگهداری بالاتر بسازیم.تونستیم کاری کنیم که بتونیم بی‌نهایت نوع بسازیم بدون اینکه کدهامون رو دستکاری کنیم (اصل Open Closed) با انتقال دادن مسئولیت ساختن آبجکت‌ها به متد فکتوری، کاری کردیم که متد handle فقط مسئول انجام یک وظیفه باشه (اصل Single Responsibility) تا قبل از پیاده‌سازی این الگو، کلاس Delivery وابسته به کلاس Bike یا Car بود. اما بعد از اعمال این الگو، این وابستگی از بین رفت (اصل Dependency Inversion)
 
+
+
+### مثال سوم
+
+فرض کنیم حالا دو تا کلاس دیگه داریم، یکی ماشین و یکی دیگه موتور که هردوتاشون نوعی وسیله ی نقلیه هسستن.میخواهیم با زبان جاوا کارخانه ای برای تولید اشیا بسازیم.
+
+<div dir="ltr">
+
+```java
+
+public interface Vehicle {
+    void showVehicleType();
+}
+
+```
+
+</div>
+
+<div dir="ltr">
+
+```java
+
+public class Car implements Vehicle {
+    @Override
+    public void showVehicleType() {
+        System.out.println("Vehicle: Car");
+    }
+}
+
+```
+
+</div>
+
+
+<div dir="ltr">
+
+```java
+
+ public class MotorCycle implements Vehicle {
+     @Override
+     public void showVehicleType() {
+         System.out.println("Vehicle: MotorCycle");
+     }
+ }
+
+```
+
+</div>
+
+
+<div dir="ltr">
+
+```java
+
+public class VehicleFactory {
+    public enum VehicleTypeEnum{
+        CAR,
+        MOTOR_CYCLE
+    }
+    public Vehicle createVehicle(VehicleTypeEnum vehicleTypeEnum){
+        if(vehicleTypeEnum== null){
+            return null;
+        } else if(vehicleTypeEnum.equals(VehicleTypeEnum.CAR)){
+            return new Car();
+        } else if(vehicleTypeEnum.equals(VehicleTypeEnum.MOTOR_CYCLE)){
+            return new MotorCycle();
+        }
+        return null;
+        }
+} 
+
+```
+
+</div>
+
+و زمان ساخت شئ به شکل زیر عمل کنیم:
+
+
+<div dir="ltr">
+
+```java
+
+Vehicle car = vehicleFactory.createVehicle(VehicleFactory.VehicleTypeEnum.CAR);
+
+```
+
+</div>
+
+
+البته برای اینکه اصل open/close از اصول پنجگانه solid رو هم رعایت کرده باشیم میتونیم کلاس کارخونمون رو به شکل زیر پیاده سازی کنیم:
+
+<div dir="ltr">
+
+```java
+
+public class VehicleFactory {
+    public Vehicle createCar(){
+         return new Car();
+    }
+    public Vehicle createMotorCycle(){
+        return new MotorCycle();
+    } 
+}
+
+```
+
+</div>
+
+و طبیعتاً برای ساخت شئ به شکل زیر عمل میکنیم:
+
+<div dir="ltr">
+
+```java
+Vehicle carObject = vehicleFactory.createCar();
+Vehicle motorCycleObject = vehicleFactory.createMotorCycle();
+```
+
+</div>
+
+
+
 </div>
 
 ## منبع
-https://7learn.com/blog/factory-design-patterns  
+1-https://7learn.com/blog/factory-design-patterns  
    
-https://ditty.ir/posts/factory-method-design-pattern/XldZX
+2-https://ditty.ir/posts/factory-method-design-pattern/XldZX
+
+3-https://virgool.io/@mohammad.ghodsian/java-factory-design-pattern-h2loz1jfmkfh
