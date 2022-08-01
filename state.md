@@ -9,7 +9,19 @@
 
 <br><br><br><br><br>
 <div align="center"> 
-<img src="https://user-images.githubusercontent.com/76846448/182088673-e3943eee-275f-4b56-bbbc-af3b364e139a.png">
+<img src="https://user-images.githubusercontent.com/76846448/182105370-d950bfaa-3d14-43d6-8ee2-12fe6c9afd25.png"><br><br>
+
+<h2>الگو طراحی   state   ارتباط نزدیکی با <a href="https://en.wikipedia.org/wiki/Finite-state_machine">Finite-state_machine</a></h2>
+<img src="https://user-images.githubusercontent.com/76846448/182105548-0fee9c02-13da-439d-a1aa-d9613efa6291.png"><br>
+<small>state machin معمولاً با تعداد زیادی عبارات شرطی (if یا switch) پیاده‌سازی می‌شوند که بسته به وضعیت فعلی شی، رفتار مناسب را انتخاب می‌کنند. </small><br>
+
+![image](https://user-images.githubusercontent.com/76846448/182109610-4c01c513-32e7-4077-adae-8933fde20cfc.png)
+
+<br><br><br>
+
+<h4><b>راه حل</b></h4><br>
+<p>الگو   state   پیشنهاد میکند کلاس‌های متفاوت برای تمامی حالت‌ها ایجاد کنید و رفتارهای خاص حالت را را در این کلاس‌ها استخراج کنیم.</p>
+<img src="https://user-images.githubusercontent.com/76846448/182088673-e3943eee-275f-4b56-bbbc-af3b364e139a.png"><br><br><br>
 </div>
 <br><br><br><br><br>
 
