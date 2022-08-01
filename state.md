@@ -49,14 +49,12 @@
 <br><br><br><br>
 
 
-
-
-## مثال typescript
-
-
-
 ## <a href="https://refactoring.guru/design-patterns/state/java/example#example-0">مثال java</a>
-
+<br><br><br><br>
+## <a href="https://refactoring.guru/design-patterns/template-method/typescript/example#example-0">مثال typescript</a>
+<br><br><br><br>
+## <a href="https://refactoring.guru/design-patterns/state/python/example#example-0">مثال puython</a>
+<br><br><br><br>
 
 
 
