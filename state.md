@@ -62,10 +62,12 @@
 
 
 ## مثال
-* <a href="https://refactoring.guru/design-patterns/state/java/example#example-0" target="_blank"> java</a>
- <br><br>
 * <a href="https://refactoring.guru/design-patterns/state/typescript/example#example-0" target="_blank"> typescript</a>
 <br><br>
+
+* <a href="https://refactoring.guru/design-patterns/state/java/example#example-0" target="_blank"> java</a>
+ <br><br>
+
 * <a href="https://refactoring.guru/design-patterns/state/python/example#example-0" target="_blank"> python</a>
 <br><br><br><br>
 
