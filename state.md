@@ -11,8 +11,8 @@
 <div align="center"> 
 <img src="https://user-images.githubusercontent.com/76846448/182105370-d950bfaa-3d14-43d6-8ee2-12fe6c9afd25.png"><br><br>
 
-<h2>الگو طراحی   state   ارتباط نزدیکی با <a href="https://en.wikipedia.org/wiki/Finite-state_machine">Finite-state_machine</a></h2>
-<img src="https://user-images.githubusercontent.com/76846448/182105548-0fee9c02-13da-439d-a1aa-d9613efa6291.png"><br>
+<h4>الگو طراحی   state   ارتباط نزدیکی با <a href="https://en.wikipedia.org/wiki/Finite-state_machine">Finite-state_machine</a></h4>
+<img src="https://user-images.githubusercontent.com/76846448/182105548-0fee9c02-13da-439d-a1aa-d9613efa6291.png"><br><br><br><br>
 <small>state machin معمولاً با تعداد زیادی عبارات شرطی (if یا switch) پیاده‌سازی می‌شوند که بسته به وضعیت فعلی شی، رفتار مناسب را انتخاب می‌کنند. </small><br>
 
 ![image](https://user-images.githubusercontent.com/76846448/182109610-4c01c513-32e7-4077-adae-8933fde20cfc.png)
