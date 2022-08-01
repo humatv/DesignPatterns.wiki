@@ -49,11 +49,12 @@
 <br><br><br><br>
 
 
-## <a href="https://refactoring.guru/design-patterns/state/java/example#example-0">مثال java</a>
-<br><br><br><br>
-## <a href="https://refactoring.guru/design-patterns/template-method/typescript/example#example-0">مثال typescript</a>
-<br><br><br><br>
-## <a href="https://refactoring.guru/design-patterns/state/python/example#example-0">مثال python</a>
+## مثال
+* <a href="https://refactoring.guru/design-patterns/state/java/example#example-0"> java</a>
+ <br><br>
+* <a href="https://refactoring.guru/design-patterns/state/typescript/example#example-0"> typescript</a>
+<br><br>
+* <a href="https://refactoring.guru/design-patterns/state/python/example#example-0"> python</a>
 <br><br><br><br>
 
 
