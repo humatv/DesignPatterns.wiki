@@ -11,7 +11,7 @@
 <div align="center"> 
 <img src="https://user-images.githubusercontent.com/76846448/182105370-d950bfaa-3d14-43d6-8ee2-12fe6c9afd25.png"><br><br>
 
-<h4>الگو طراحی   state   ارتباط نزدیکی با <a href="https://en.wikipedia.org/wiki/Finite-state_machine">Finite-state_machine</a></h4>
+<h4>الگو طراحی   state   ارتباط نزدیکی با <a href="https://en.wikipedia.org/wiki/Finite-state_machine"  target="_blank">Finite-state_machine</a></h4>
 <img src="https://user-images.githubusercontent.com/76846448/182105548-0fee9c02-13da-439d-a1aa-d9613efa6291.png"><br><br><br><br>
 <small>state machin معمولاً با تعداد زیادی عبارات شرطی (if یا switch) پیاده‌سازی می‌شوند که بسته به وضعیت فعلی شی، رفتار مناسب را انتخاب می‌کنند. </small><br>
 
@@ -62,11 +62,11 @@
 
 
 ## مثال
-* <a href="https://refactoring.guru/design-patterns/state/java/example#example-0"> java</a>
+* <a href="https://refactoring.guru/design-patterns/state/java/example#example-0" target="_blank"> java</a>
  <br><br>
-* <a href="https://refactoring.guru/design-patterns/state/typescript/example#example-0"> typescript</a>
+* <a href="https://refactoring.guru/design-patterns/state/typescript/example#example-0" target="_blank"> typescript</a>
 <br><br>
-* <a href="https://refactoring.guru/design-patterns/state/python/example#example-0"> python</a>
+* <a href="https://refactoring.guru/design-patterns/state/python/example#example-0" target="_blank"> python</a>
 <br><br><br><br>
 
 
