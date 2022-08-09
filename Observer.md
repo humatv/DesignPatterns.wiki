@@ -256,3 +256,13 @@ Subject: My state has just changed to: 5
 Subject: Notifying observers...
 ConcreteObserverA: Reacted to the event.
 ```
+
+<div dir="rtl">
+
+# منابع
+
+</div>
+
+
+https://refactoring.guru/design-patterns/observer
+https://refactoring.guru/design-patterns/observer/typescript/example#example-0
