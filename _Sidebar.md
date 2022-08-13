@@ -22,6 +22,7 @@
 *  [Mediator](https://github.com/humatv/DesignPatterns/wiki/Mediator)
 *  [State](https://github.com/humatv/DesignPatterns/wiki/state)
 *  [Observer](https://github.com/humatv/DesignPatterns/wiki/Observer)
+*  [Visitor](https://github.com/humatv/DesignPatterns/wiki/Visitor)
 
 
 
