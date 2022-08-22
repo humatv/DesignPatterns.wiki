@@ -8,7 +8,7 @@
 <br>
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/1.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/1.png)
 
 </div>
 
@@ -22,8 +22,8 @@
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/5.png)
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/5.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/2.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/3.png)
 
 </div>
 
@@ -35,7 +35,7 @@
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/5.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/4.png)
 
 </div>
 
@@ -45,7 +45,7 @@
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/5.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/5.png)
 
 </div>
 
@@ -60,7 +60,7 @@
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/6.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/6.png)
 
 </div>
 
@@ -69,7 +69,7 @@
 
 <div dir="ltr">
 
-```
+```java
 class Adaptee
 {
   public void SpecificationRequest()
@@ -106,7 +106,7 @@ class MainApp
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/6.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/7.png)
 
 </div>
 
@@ -120,7 +120,7 @@ class MainApp
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/6.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/8.png)
 
 </div>
 
@@ -129,7 +129,7 @@ class MainApp
 
 <div dir="ltr">
 
-```
+```java
 class Adaptee
 {
   public void SpecificRequest()
@@ -179,13 +179,13 @@ class MainApp
 
 <div align="center">
 
-![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/6.png)
+![](https://github.com/humatv/DesignPatterns/blob/main/Image/Adapter/9.png)
 
 </div>
 
 <div dir="ltr">
 
-```
+```java
 // Say you have two classes with compatible interfaces:
 // RoundHole and RoundPeg.
 class RoundHole is
@@ -262,7 +262,6 @@ class Target:
     def request(self) -> str:
         return "Target: The default target's behavior."
 
-
 class Adaptee:
     """
     The Adaptee contains some useful behavior, but its interface is incompatible
@@ -314,7 +313,7 @@ if __name__ == "__main__":
 
 <div dir="ltr">
 
-```
+```typescript
 /**
  * The Target defines the domain-specific interface used by the client code.
  */
@@ -376,3 +375,16 @@ console.log('Client: But I can work with it via the Adapter:');
 const adapter = new Adapter(adaptee);
 clientCode(adapter);
 ```
+
+<div dir="rtl">
+
+## منابع
+[منبع اصلی](https://refactoring.guru/design-patterns/adapter)
+<br>
+[منبع جانبی](https://myempire.ir/adapter-design-pattern/)
+<br>
+[منبع جانبی](https://roocket.ir/articles/design-pattern-pattern-adapter)
+<br>
+[منبع جانبی](https://www.dntips.ir/post/1567/%D8%A2%D8%B4%D9%86%D8%A7%DB%8C%DB%8C-%D8%A8%D8%A7-%D8%A7%D9%84%DA%AF%D9%88%DB%8C-adapter)
+<br>
+[منبع جانبی](https://ditty.ir/posts/adapter-design-pattern/JmRx5)
