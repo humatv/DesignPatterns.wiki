@@ -253,7 +253,7 @@ hole.fits(large_sqpeg_adapter) // false
 
 <div dir="ltr">
 
-```
+```python
 class Target:
     """
     The Target defines the domain-specific interface used by the client code.
