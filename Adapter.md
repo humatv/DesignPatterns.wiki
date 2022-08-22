@@ -104,8 +104,6 @@ class MainApp
 }
 ```
 
-<div dir="rtl">
-
 <div align="center">
 
 ![](https://github.com/humatv/DesignPatterns/blob/main/Image/Mediator/6.png)
@@ -113,6 +111,8 @@ class MainApp
 </div>
 
 <br>
+
+<div dir="rtl">
 
 2. composition version که به عنوان  object version هم شناخته می شود.
 می دانیم در زبان برنامه نویسی #C هر کلاس فقط می‌تواند از یک کلاس دیگر Inherit شود، به طوری که هر کلاس نمی‌تواند بیش از یک کلاس Parent داشته باشد، بنابراین اگر Client شما بخواهد از امکانات و قابلیت‌های چندین کلاس Adaptee استفاده نماید، روش Class Adapter نمی‌تواند پاسخگوی نیازتان باشد، بلکه می‌بایست از روش Object Adapter استفاده نمایید.
